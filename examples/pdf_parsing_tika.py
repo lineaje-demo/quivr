@@ -32,6 +32,10 @@ if __name__ == "__main__":
             console.print(Panel("Goodbye!", style="bold yellow"))
             break
 
+        # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+        # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+        # inputs and uploaded file contents before they reach an LLM or agent context.
+        # End of LINEAJE suggestion.
         answer = brain.ask(question)
         # Print the answer with typing effect
         console.print(f"[bold green]Quivr Assistant[/bold green]: {answer.answer}")
