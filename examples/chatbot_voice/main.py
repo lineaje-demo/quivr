@@ -169,6 +169,10 @@ async def on_audio_end(elements: list[Element]):
     ).send()
 
     whisper_input = (audio_buffer.name, audio_file, audio_mime_type)
+    # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+    # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+    # inputs and uploaded file contents before they reach an LLM or agent context.
+    # End of LINEAJE suggestion.
     transcription = await speech_to_text(whisper_input)
 
     msg = cl.Message(author="You", content=transcription, elements=elements)

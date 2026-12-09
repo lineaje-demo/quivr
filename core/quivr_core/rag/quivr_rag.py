@@ -112,8 +112,16 @@ class QuivrQARAG:
 
         loaded_memory = RunnablePassthrough.assign(
             chat_history=RunnableLambda(
+                # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+                # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+                # inputs and uploaded file contents before they reach an LLM or agent context.
+                # End of LINEAJE suggestion.
                 lambda x: self.filter_history(x["chat_history"]),
             ),
+            # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+            # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+            # inputs and uploaded file contents before they reach an LLM or agent context.
+            # End of LINEAJE suggestion.
             question=lambda x: x["question"],
         )
 

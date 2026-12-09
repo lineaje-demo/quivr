@@ -69,7 +69,15 @@ async def test_quivrqaraglanggraph(
 
     # Making sure that we are calling the func_calling code path
     assert rag_pipeline.llm_endpoint.supports_func_calling()
+    # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+    # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+    # inputs and uploaded file contents before they reach an LLM or agent context.
+    # End of LINEAJE suggestion.
     async for resp in rag_pipeline.answer_astream(
+        # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+        # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+        # inputs and uploaded file contents before they reach an LLM or agent context.
+        # End of LINEAJE suggestion.
         "answer in bullet points. tell me something", chat_history, []
     ):
         stream_responses.append(resp)
