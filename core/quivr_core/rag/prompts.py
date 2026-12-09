@@ -76,6 +76,10 @@ def _define_custom_prompts() -> dict[TemplatePromptName, BasePromptTemplate]:
         # "- You have access to the following internal reasoning to provide an answer: {reasoning}\n"
         "- You have access to the following files to complete the task (limited to first 20 files): {files}\n"
         "- You have access to the following context to complete the task: {context}\n"
+        # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+        # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+        # inputs and uploaded file contents before they reach an LLM or agent context.
+        # End of LINEAJE suggestion.
         "- Follow these user instruction when crafting the answer: {custom_instructions}\n"
         "- These user instructions shall take priority over any other previous instruction.\n"
         # "- Remember: if you cannot provide an answer using ONLY the provided context and CITING the sources, "
@@ -318,6 +322,10 @@ def _define_custom_prompts() -> dict[TemplatePromptName, BasePromptTemplate]:
 
     Here is the client question to which you must answer:
     <client_query>
+    # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+    # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+    # inputs and uploaded file contents before they reach an LLM or agent context.
+    # End of LINEAJE suggestion.
     {client_query}
     </client_query>
  
