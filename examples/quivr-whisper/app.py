@@ -70,6 +70,10 @@ async def upload_file():
     print("Creating brain instance...")
 
     brain: Brain = await to_thread(
+        # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+        # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+        # inputs and uploaded file contents before they reach an LLM or agent context.
+        # End of LINEAJE suggestion.
         run_in_event_loop, Brain.from_files, name="user_brain", file_paths=[filepath]
     )
 
@@ -105,6 +109,10 @@ async def ask():
     print("Transcript result: ", transcript)
 
     print("Getting response...")
+    # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+    # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+    # inputs and uploaded file contents before they reach an LLM or agent context.
+    # End of LINEAJE suggestion.
     quivr_response = await to_thread(run_in_event_loop, brain.ask, transcript)
 
     print("Text to speech...")
