@@ -924,6 +924,10 @@ class QuivrQARAGLangGraph:
         tasks = state["tasks"]
         docs: List[Document] = tasks.docs if tasks else []
         messages = state["messages"]
+        # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+        # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+        # inputs and uploaded file contents before they reach an LLM or agent context.
+        # End of LINEAJE suggestion.
         user_task = messages[0].content
         prompt_template: BasePromptTemplate = custom_prompts[
             TemplatePromptName.ZENDESK_TEMPLATE_PROMPT
@@ -1219,6 +1223,10 @@ class QuivrQARAGLangGraph:
             "task": user_task,
             "rephrased_task": state["tasks"].definitions if state["tasks"] else "None",
             "custom_instructions": prompt if prompt else "None",
+            # LINEAJE UnifAI suggested fix (Detect and block all forms of prompt injection attacks in user inputs and file contents) - not applied; review and apply by hand.
+            # AI_APP_SEC_070: Sanitize Prompt Injection Neutralize detected prompt-injection payloads in user
+            # inputs and uploaded file contents before they reach an LLM or agent context.
+            # End of LINEAJE suggestion.
             "files": files if files else "None",
             "chat_history": state["chat_history"].to_list(),
             # "reasoning": state["reasoning"] if "reasoning" in state else "None",
